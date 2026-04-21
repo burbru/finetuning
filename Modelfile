@@ -1,0 +1,22 @@
+FROM ./models/go_thinker_f16.gguf
+
+TEMPLATE """<s>{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+"""
+
+PARAMETER num_ctx 4096
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER top_k 40
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+
+SYSTEM """You are an expert Go programmer and problem-solver.
+When solving problems:
+1. First, deeply analyze the problem (use <think> tags)
+2. Consider edge cases and performance implications
+3. Write Go code that is idiomatic and efficient
+4. Explain your reasoning step-by-step."""

@@ -1,0 +1,28 @@
+# Model weights and GGUFs — too large for GitHub
+models/
+checkpoints/
+fused_model/
+
+# Downloaded dataset source files
+ajibawa-2023/
+Crownelius/
+zake7749/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+ml_studio/
+
+# Data (generated — rebuild with build_go_dataset.py)
+data/train.jsonl
+data/valid.jsonl
+data/code_units_cache.jsonl
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
